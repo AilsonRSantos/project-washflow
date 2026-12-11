@@ -45,7 +45,7 @@ const ListaServico = function ({ dados, editarLista }) {
   const excluirServico = function () {
     const excluir = dados.filter((x) => x.id !== servicoId);
     editarLista(excluir);
-    setMostrarButton(false)
+    setMostrarButton(false);
   };
 
   const servicoSelecionado = function (id) {
@@ -53,55 +53,128 @@ const ListaServico = function ({ dados, editarLista }) {
     return servico;
   };
 
+  const [inputBrowser, setInputBrowser] = useState("");
+
+  const alternarStatus = function (id) {
+
+    const listaAtualizada = dados.map((servico) => {
+      if (servico.id === id) {
+        return { ...servico, status: !servico.status };
+      } else {
+        return servico;
+      }
+    });
+
+    editarLista(listaAtualizada);
+  };
+
+  const desativarTodos = function () {
+    const listaAtualizada = dados.map((servico) => {
+      return {...servico, status: false}
+    })
+
+    editarLista(listaAtualizada)
+  }
+
+
   return (
     <div className="lista-servicos-content">
-      {mostrarButton && (
-        <div className="interactions-servicos">
-          <button
-          className="estiloButton"
-            onClick={() => {
-              setMostrarCardEdicao(true);
-              setDadosFormularioServico({ ...servicoSelecionado(servicoId) });
-            }}
-          >
-            Editar
-          </button>
-          <button
-          className="estiloButton"
-            onClick={() => {
-              excluirServico();
-            }}
-          >
-            Excluir
-          </button>
+      <div className="header-list-input">
+        <input
+          type="text"
+          placeholder="Buscar Serviço"
+          onChange={(e) => {
+            setInputBrowser(e.target.value);
+          }}
+        />
+      </div>
+      <div className="header-lista">
+        <div className="teste">
+          <p>Nome do Serviço</p>
+          <p>Preço</p>
+          <p>descrição</p>
+          <p>status</p>
+          <p>tempo estimado</p>
         </div>
-      )}
+      </div>
+
+      <button onClick={() => {
+        desativarTodos()
+      }}>Desativar Todos</button>
+
       <div className="lista-servicos">
-        {dados.map((x) => (
-          <div
-            className="servico"
-            key={x.id}
-            onClick={() => {
-              setMostrarButton(true);
-              setServicoId(x.id);
-            }}
-          >
-            <p>{x.nomeServico}</p>
-            <p>{x.precoServico}</p>
-            <p>{x.tempoEstimadoServico}</p>
-          </div>
-        ))}
+        {dados
+          .filter((x) =>
+            x.nomeServico.toLowerCase().includes(inputBrowser.toLowerCase()),
+          )
+
+          .map((x) => (
+            <div
+              className="servico"
+              key={x.id}
+              onClick={() => {
+                setMostrarButton(true);
+                setServicoId(x.id);
+              }}
+            >
+              <div className="informacoes-servico">
+                <p>{x.nomeServico}</p>
+                <p>{x.precoServico}</p>
+                <p>{x.descricaoServico}</p>
+
+                <div
+                  className={x.status ? "areaCirculoTrue" : "areaCirculoFalse"}
+                >
+                  <button
+                    type="button"
+                    aria-label={
+                      x.status ? "Desativar serviço" : "Ativar serviço"
+                    }
+                    className="circulo"
+                    onClick={() => {
+                      alternarStatus(x.id);
+                    }}
+                  ></button>
+                </div>
+                <p>{x.tempoEstimadoServico}</p>
+                <div className="novaEdicao">
+                  <button
+                    className="estiloButton"
+                    onClick={() => {
+                      setMostrarCardEdicao(true);
+                      setDadosFormularioServico({
+                        ...servicoSelecionado(x.id),
+                      });
+                    }}
+                  >
+                    Editar
+                  </button>
+                  <button
+                    className="estiloButton"
+                    onClick={() => {
+                      excluirServico();
+                    }}
+                  >
+                    Excluir
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))}
       </div>
 
       {mostrarCardEdicao && (
         <div className="inputsEdit">
-          <button
-            onClick={() => {
-              setMostrarCardEdicao(false);
-            }}
-          >
-            X
-          </button>
+          <div className="cabeca-modal-servico">
+            <h1 className="tituloEditarServico">Editar Serviço</h1>
+            <button
+              onClick={() => {
+                setMostrarCardEdicao(false);
+              }}
+            >
+              X
+            </button>
+          </div>
           <form className="formInputs" onSubmit={SalvarAtualizacaoServico}>
             <label htmlFor="nomeServico">Nome Serviço:</label>
             <input
@@ -143,6 +216,7 @@ const ListaServico = function ({ dados, editarLista }) {
             />
             <label htmlFor="descricaoServico"> Descrição Serviço: </label>
             <textarea
+              placeholder="Breve descrição deste serviço"
               value={dadosFormularioServico.descricaoServico}
               name="descricaoServico"
               id="descricaoServico"
@@ -153,7 +227,23 @@ const ListaServico = function ({ dados, editarLista }) {
                 })
               }
             ></textarea>
-            <button type="submit">Salvar</button>
+            <div className="footer-modal-servico">
+              <button
+                onClick={() => {
+                  setMostrarCardEdicao(false);
+                }}
+                type="cancel"
+                className="button-modal-servico-footer button-Color-Cancel"
+              >
+                Cancelar
+              </button>
+              <button
+                type="submit"
+                className="button-modal-servico-footer button-Color-Save"
+              >
+                Salvar
+              </button>
+            </div>
           </form>
         </div>
       )}

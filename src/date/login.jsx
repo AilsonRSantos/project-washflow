@@ -86,6 +86,7 @@ const login = {
 
   servicos: [
     {
+      status: false,
       id: 1,  
       nomeServico: "Polimento",
       precoServico: "180",
@@ -93,6 +94,30 @@ const login = {
       tempoEstimadoServico: "2h",
     },
   ],
+
+  atendimentos: [
+    {
+      status: true,
+      id: 0,
+      data: "01/12/2026",
+      cliente: "Ailson",
+      veiculo: "Fazer",
+      servicosRealizados: [],
+      responsavel: "",
+      valorTotal: 0,
+    },
+
+        {
+      status: true,
+      id: 2,
+      data: "03/12/2026",
+      cliente: "Teste 2",
+      veiculo: "Fazer",
+      servicosRealizados: [],
+      responsavel: "",
+      valorTotal: 0,
+    }
+  ]
 };
 
 export default login;

@@ -2,7 +2,7 @@ import { use, useState } from "react";
 import dadosMock from "../../../../date/login";
 import "./modal-add-servico.css";
 
-const ModalServico = function ({ buttonTeste, salvarDados }) {
+const ModalServico = function ({ buttonTeste, salvarDados, dados, editarLista}) {
   // Dados Formulário Serviço
   const [dadosFormularioServico, setDadosFormularioServico] = useState({
     nomeServico: "",
@@ -18,7 +18,6 @@ const ModalServico = function ({ buttonTeste, salvarDados }) {
     tempoEstimadoServico: "",
   });
 
-  const [dados, setDados] = useState(dadosMock.servicos);
 
   const enviarDados = function (e) {
     e.preventDefault();
@@ -31,17 +30,17 @@ const ModalServico = function ({ buttonTeste, salvarDados }) {
     } else {
       let ultimoId = 1;
       if (dados.length !== 0) {
-        ultimoId = dados.reduce((novoId, atualId) => {
-          if (novoId < atualId.id) {
-            novoId = atualId;
+        ultimoId = dados.reduce((maiorId, atualId) => {
+          if (maiorId < atualId.id) {
+            maiorId = atualId.id;
           }
-          return novoId;
+          return maiorId;
         }, 1);
         ultimoId += 1;
       }
       const AtivandoServico = {
         ...dadosFormularioServico,
-        ativo: true,
+        status: true,
         id: ultimoId,
       };
       // envia os dados para pagina pai
@@ -126,7 +125,7 @@ const ModalServico = function ({ buttonTeste, salvarDados }) {
           </div>
         </div>
         <button type="submit" className="estiloButton">
-          {" "}
+          
           Cadastrar
         </button>
       </form>

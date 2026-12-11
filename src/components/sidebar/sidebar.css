@@ -2,7 +2,10 @@
     box-sizing: border-box;
 }
 
-
+.link{
+    text-decoration: none;
+    color: inherit;
+}
 
 .containerSideBar {
     display: flex;
@@ -20,7 +23,9 @@
     flex-direction: column;
 }
 
-.navigation h1 {
+
+
+.navigation li {
     cursor: pointer;
 
     padding: 10px;
@@ -33,7 +38,7 @@
     font-size: 20px;
 }
 
-.navigation h1:hover {
+.navigation li:hover {
     background-color: #05AFF2;
     color: #ffffff;
 }
@@ -42,7 +47,7 @@
     margin-top: auto;
 }
 
-.logout h1 {
+.logout li {
     border-radius: 12px;
     text-align: center;
 
@@ -68,5 +73,6 @@
     max-height: 80px;
     object-fit: contain;
 }
+
 
 

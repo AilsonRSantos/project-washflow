@@ -5,12 +5,12 @@ import {faUser} from "@fortawesome/free-regular-svg-icons"
 import login from "../../date/login"
 import { useState } from "react";
 
-const Navigation = () => {
+const Navigation = ({titulo}) => {
 
   return (
       <div className="containerNav">
         <div className="tittle">
-          <h1>Dashbord</h1>
+          <h1>{titulo}</h1>
         </div>
         <div className="info">
           <div className="image">

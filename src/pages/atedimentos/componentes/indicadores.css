@@ -1,0 +1,49 @@
+.card-Indicadores{
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-around;
+    box-sizing: border-box;
+}
+
+
+.card{
+    box-sizing: border-box;
+    padding: 20px;
+    display: flex;
+    gap: 10px;
+    background-color: #fff;
+
+    border: 1px solid rgba(165, 165, 165, 0.151);
+    border-radius: 10px;
+}
+
+.icone {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    border-radius: 100%;
+}
+
+.fontIcon{
+    font-size: 25px;
+}
+
+.backgroundCar{
+    background-color: #1d4be12d;
+}
+.backgroundCheck{
+    background-color:#1de15e28;
+}
+.backgroundClock{
+    background-color: #e17c1d2f;
+}
+
+.tittle {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.valorCard{
+    font-size: 20px;
+    font-weight: bold;
+}
